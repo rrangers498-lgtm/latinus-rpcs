@@ -1,0 +1,28 @@
+name: Build Latinus Street GangS ASI
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup MSVC x86 (32-bit)
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x86
+
+      - name: Compile Latinus_RPC.asi
+        run: cl /LD /O2 /MT /EHsc main.cpp ws2_32.lib advapi32.lib /link /OUT:Latinus_RPC.asi
+
+      - name: Upload Latinus_RPC.asi
+        uses: actions/upload-artifact@v4
+        with:
+          name: Latinus_RPC_ASI
+          path: Latinus_RPC.asi
